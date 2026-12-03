@@ -22,7 +22,7 @@ build_search_index = true
   location = "Bengaluru, India"
   email = "tiwaresumit143@gmail.com"
   image = "img/thinker.png"
-  resumeUrl = "https://drive.google.com/file/d/1GrJj1tOan6OF_uz_eWL4el9rseAqYXBl/view?usp=sharing"
+  resumeUrl = "https://drive.google.com/file/d/1h2FNv-J5PdLWeoLNeeAboCj8cvlmr7IH/view?usp=drive_link"
 
   [params.social]
     github = "https://github.com/sumittiware"
