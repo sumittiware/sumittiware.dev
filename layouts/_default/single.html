@@ -1,17 +1,10 @@
 {{ define "main" }}
-<div class="post">
-  <h1 class="title">
-    {{ .Title }}
-  </h1>
-  <div>
-    {{ .Content | safeHTML }}
-    or this content 
+<article class="post">
+  <a class="back-link" href="{{ "/" | relURL }}">← back home</a>
+  <h1 class="post-heading">{{ .Title }}</h1>
+  <p class="post-meta">{{ dateFormat "January 2, 2006" .Date }} · {{ .ReadingTime }} min read</p>
+  <div class="prose">
+    {{ .Content }}
   </div>
-  <div>
-    At least this should show up!
-  </div>
-  <p class="subtitle">
-    Published on {{ dateFormat "January 2, 2006" .Date }}
-  </p>
-</div>
+</article>
 {{ end }}

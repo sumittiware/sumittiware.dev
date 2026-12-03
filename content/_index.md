@@ -1,4 +1,4 @@
 +++
-title= "Sumit Tiware | Software Developer"
-description= "Explore Sumit's Software Engineering Portfolio and Blogs"
+title= "Sumit Tiware | Backend Engineer"
+description= "Backend engineer building distributed systems and LLM platforms."
 +++

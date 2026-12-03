@@ -1,0 +1,28 @@
+- company: Plotline
+  role: Software Engineer 2
+  period: Nov 2026 — Present
+  current: true
+  stack: [Go, Python, Kafka, Redis, MongoDB, PostgreSQL, LangChain, GCP]
+  points:
+    - Re-architected the Kafka push-notification pipeline in Go for <b>4.8× throughput</b> on the same hardware — load-tested at <b>10M notifications in under 2 minutes</b> (~99K sends/s).
+
+- company: Allen Digital
+  role: Software Engineer
+  period: Jul 2024 — Oct 2026
+  stack: [Go, Python, OpenSearch, Redis, Kafka, MongoDB, MySQL, AWS, GCP]
+  points:
+    - Owned the AI doubt-resolution platform serving <b>1M+ requests/day</b>; designed intent classification, multi-turn memory and prompt routing that took automated resolution from <b>50% → 98%</b>.
+    - Architected a config-driven LLM orchestration layer across frontier and in-house models, cutting inference cost by <b>~55% ($6.4K/month)</b> with a zero-downtime cutover.
+    - Folded the cache layer into RAG on OpenSearch via an event-driven sync pipeline — retired a whole database and lifted exact-match rate from <b>5% → 26%</b>.
+    - Conceived an async AI video-solution pipeline (Vertex AI + ElevenLabs) rendering a JSON slide schema on the in-house design system, growing video coverage <b>2% → 24%</b>.
+    - Swapped Redis SSE polling for event-driven push, cutting CPU usage by <b>94%</b>.
+    - Led the doubt-service migration to a DAG workflow engine and set up AI-assisted engineering for the team — PR reviews went from <b>3–4 rounds to 1</b>.
+
+- company: Alippo
+  role: Software Developer
+  period: Sep 2023 — Jun 2024
+  stack: [Spring Boot, Node.js, Elasticsearch, Kafka, Firebase, PostgreSQL]
+  points:
+    - Built a server-driven UI framework that killed <b>2+ app releases a week</b> just for layout changes.
+    - Built real-time course search on Elasticsearch, synced from PostgreSQL, with sub-second queries (<a href="/post/alippo-search-from-scratch-part-1/">I wrote about it</a>).
+    - Shipped in-app community chat on Firebase serving <b>1,000+ DAU</b> across 100+ communities.

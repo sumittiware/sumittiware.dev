@@ -5,6 +5,7 @@ description = "Explore the foundational architecture of Alippo's search system, 
 date = 2024-05-18
 updated = 2024-05-18
 draft = false
+featured = true
 slug = "alippo-search-from-scratch-part-1"
 
 [taxonomies]

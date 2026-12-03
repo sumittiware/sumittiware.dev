@@ -4,6 +4,7 @@ description = "Discover how we developed a robust search system at Alippo, from 
 date = 2024-05-20
 updated = 2024-05-20
 draft = false
+featured = true
 slug = "alippo-search-from-scratch-part-2"
 
 [taxonomies]
