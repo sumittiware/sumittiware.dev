@@ -1,4 +1,4 @@
-baseURL = 'https://sumittiware.in/'
+baseURL = 'https://sumittiware.vercel.app/'
 languageCode = 'en-us'
 title = 'Sumit Tiware | Backend Engineer'
 
