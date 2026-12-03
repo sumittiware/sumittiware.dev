@@ -13,6 +13,16 @@ featured:
     stack: [Go, OpenAI, Docker, Redis, SQLite, GitHub API]
     url: https://github.com/sumittiware/code-minions
 
+fun:
+  - name: Midnight Pass
+    tagline: A night-time touge racer that runs in your browser.
+    description: Vibe-coded after binge-watching MF Ghost. Eight supercars, one wet mountain pass at midnight — and tire width is capped by curb weight, so the 1,500 hp Bugattis pay for it in the hairpins.
+    image: img/midnight-pass.jpg
+    url: https://midnight-pass.vercel.app/
+    cta: Play now
+    hint: Desktop + keyboard · arrow keys to drive
+    stack: [TypeScript, three.js, Vite]
+
 side:
   - name: Second Brain
     emoji: "🧠"

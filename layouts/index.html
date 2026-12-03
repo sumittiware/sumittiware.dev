@@ -80,6 +80,28 @@
     {{ end }}
   </div>
 
+  {{ with hugo.Data.projects.fun }}
+  <h3 class="subhead">Just for fun <span class="muted">— go on, take it for a spin 🏁</span></h3>
+  {{ range . }}
+  <div class="play-card">
+    <a class="play-media" href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-label="Play {{ .name }}">
+      <img src="{{ .image | relURL }}" alt="{{ .name }} — a GT-R under the street lights" loading="lazy" width="770" height="540">
+      <span class="play-badge">▶ Playable</span>
+    </a>
+    <div class="play-body">
+      <h3>{{ .name }}</h3>
+      <p class="project-tagline">{{ .tagline }}</p>
+      <p class="project-desc">{{ .description }}</p>
+      <div class="chips">{{ range .stack }}<span class="chip">{{ . }}</span>{{ end }}</div>
+      <div class="play-actions">
+        <a class="btn btn-primary" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .cta }} →</a>
+        {{ with .hint }}<span class="play-hint">{{ . }}</span>{{ end }}
+      </div>
+    </div>
+  </div>
+  {{ end }}
+  {{ end }}
+
   <h3 class="subhead">Side quests <span class="muted">— in stealth mode, demos on request 👀</span></h3>
   <div class="side-grid">
     {{ range hugo.Data.projects.side }}
