@@ -1,0 +1,25 @@
+featured:
+  - name: Campaign Copilot
+    tagline: Plain-English goal in, launch-ready campaign out.
+    description: An LLM agent that turns a marketer's goal into a full campaign — grounded in real user data and RAG over messaging guidelines, with guardrails that reject invented numbers or citations. Built production-grade with idempotent writes, retries, a circuit-breaker fallback and a golden-set eval.
+    highlight: "< $0.005 per run"
+    stack: [Python, FastAPI, LangGraph, Gemini, FAISS, LangSmith]
+    url: https://github.com/sumittiware/campaign-copilot
+
+  - name: Code Minions
+    tagline: A test-first coding agent that has to prove itself.
+    description: Plans, implements and opens PRs on Go and Python repos — but must first show a new test failing before it's allowed to write any code. Runs in an offline Docker sandbox with per-step tool permissions and patch checks, and every change lands in human review.
+    highlight: Red → Green, or it doesn't ship
+    stack: [Go, OpenAI, Docker, Redis, SQLite, GitHub API]
+    url: https://github.com/sumittiware/code-minions
+
+side:
+  - name: Second Brain
+    emoji: "🧠"
+    description: My memory is a cache with a 5-minute TTL, so I built a persistent one. Pulls in my notes and links and lets me ask them questions.
+  - name: hn-shorts-pipeline
+    emoji: "📺"
+    description: Hacker News goes in, bite-sized short videos come out. Fully automated, for people who'd rather watch than scroll.
+  - name: NoteSnap
+    emoji: "📸"
+    description: Snap a photo of messy handwritten notes, get back clean, searchable digital ones. My handwriting finally has a translator.

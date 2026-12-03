@@ -1,14 +1,12 @@
 {{ define "main" }}
-<div class="post">
-  <h1 class="title">
-    {{ .Title }}
-  </h1>
-  <div>
-    {{ .Content | safeHTML }}
+<article class="post">
+  <a class="back-link" href="{{ "/post/" | relURL }}">← all posts</a>
+  <h1 class="post-heading">{{ .Title }}</h1>
+  <p class="post-meta">{{ dateFormat "January 2, 2006" .Date }} · {{ .ReadingTime }} min read</p>
+  <div class="prose">
+    {{ .Content }}
   </div>
-  <p class="subtitle">
-    Published on {{ dateFormat "January 2, 2006" .Date }}
-  </p>
+  <hr>
   <div id="disqus_thread"></div>
   <script>
     /**
@@ -28,5 +26,5 @@
   <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
 
   <script id="dsq-count-scr" src="//sumittiware-dev.disqus.com/count.js" async></script>
-</div>
+</article>
 {{ end }}

@@ -1,63 +1,179 @@
 {{ define "main" }}
-<div class="main">
-  <section class="intro">
-    <div class="intro-left">
-      <h2>{{ .Site.Params.name }}</h2>
-      <h4><i>{{ .Site.Params.profile }}</i></h4>
-      <p>
-        {{ with .Site.Params.profileDescription }}
-          {{ . | safeHTML }}
-        {{ end }}
-      </p>
-      {{/* <p>Want to know more about my experience, checkout my <a href="{{ .Site.Params.resumeUrl }}">resume</a>.</p> */}}
-    </div>
-    <div class="intro-right">
-      <img class="intro-image" src="{{ .Site.Params.image | relURL }}" alt={{ .Site.Params.authorName }} />
-    </div>
-  </section>
+{{ $p := .Site.Params }}
 
-  <section class="section-posts">
-    <div class="intro-left">
-      <h2>Writing</h2>
-      <p>I don't write as much as I would like to but here is the list of some recent posts.</p>
-      {{ $pages := where .Site.RegularPages "Section" "post" }}
-      {{ if $pages }}
-      <ul class="posts-list">
-        {{ range first 5 $pages.ByDate.Reverse }}
-        <li>
-          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-          <span class="post-date"> {{ .Date.Format "2006-01-02" }}</span>
-        </li>
-        {{ end }} 
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <p class="terminal-line"><span class="prompt">$</span> whoami<span class="cursor" aria-hidden="true"></span></p>
+  <h1 class="hero-title">
+    Hey, I'm Sumit.<br>
+    I build backends that <span class="hl">don't flinch</span> at a million requests.
+  </h1>
+  <p class="hero-sub">
+    Backend engineer with 3+ years owning distributed systems and LLM platforms end-to-end —
+    from Kafka pipelines pushing ~99K notifications a second to AI systems that answer
+    a million student doubts a day. I like Go, event-driven everything, and teaching LLMs to behave in production.
+  </p>
+  <div class="hero-status">
+    <span class="dot" aria-hidden="true"></span>
+    <span>Currently <b>Software Engineer 2 @ {{ $p.company }}</b> · {{ $p.location }}</span>
+  </div>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="mailto:{{ $p.email }}">Say hello →</a>
+    <a class="btn" href="{{ $p.social.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="btn" href="{{ $p.social.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    {{ with $p.resumeUrl }}<a class="btn btn-ghost" href="{{ . }}" target="_blank" rel="noopener noreferrer">Résumé ↗</a>{{ end }}
+  </div>
+</section>
+
+<!-- ============ IMPACT ============ -->
+<section class="stats reveal" aria-label="Impact in numbers">
+  <div class="stat"><span class="stat-num">1M+</span><span class="stat-label">AI requests served per day</span></div>
+  <div class="stat"><span class="stat-num">98%</span><span class="stat-label">doubts auto-resolved, up from 50%</span></div>
+  <div class="stat"><span class="stat-num">~$77K</span><span class="stat-label">yearly LLM cost saved</span></div>
+  <div class="stat"><span class="stat-num">4.8×</span><span class="stat-label">Kafka throughput, same hardware</span></div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="work" class="section reveal">
+  <div class="section-head">
+    <span class="section-kicker">01 · Work</span>
+    <h2>Where I've been shipping</h2>
+  </div>
+  <ol class="timeline">
+    {{ range hugo.Data.experience }}
+    <li class="job{{ if .current }} job-current{{ end }}">
+      <div class="job-head">
+        <div>
+          <h3>{{ .role }} <span class="at">@ {{ .company }}</span></h3>
+        </div>
+        <span class="job-period">{{ .period }}</span>
+      </div>
+      <ul class="job-points">
+        {{ range .points }}<li>{{ . | safeHTML }}</li>{{ end }}
       </ul>
-        {{ if gt (len $pages) 5 }}
-          <div>Checkout all my posts <a href="{{ "post/" | relURL }}">here</a></div>
-        {{ end }}
-      {{ end }}
+      <div class="chips">{{ range .stack }}<span class="chip">{{ . }}</span>{{ end }}</div>
+    </li>
+    {{ end }}
+  </ol>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects" class="section reveal">
+  <div class="section-head">
+    <span class="section-kicker">02 · Projects</span>
+    <h2>Things I build after hours</h2>
+    <p class="section-desc">Mostly agents that are kept on a short leash — because an LLM that can't be trusted in production is just a demo.</p>
+  </div>
+
+  <div class="project-grid">
+    {{ range hugo.Data.projects.featured }}
+    <a class="project-card" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+      <div class="project-top">
+        <h3>{{ .name }}</h3>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </div>
+      <p class="project-tagline">{{ .tagline }}</p>
+      <p class="project-desc">{{ .description }}</p>
+      {{ with .highlight }}<p class="project-highlight">{{ . }}</p>{{ end }}
+      <div class="chips">{{ range .stack }}<span class="chip">{{ . }}</span>{{ end }}</div>
+    </a>
+    {{ end }}
+  </div>
+
+  <h3 class="subhead">Side quests <span class="muted">— in stealth mode, demos on request 👀</span></h3>
+  <div class="side-grid">
+    {{ range hugo.Data.projects.side }}
+    <div class="side-card">
+      <div class="side-top">
+        <span class="side-emoji" aria-hidden="true">{{ .emoji }}</span>
+        <span class="badge">🔒 private</span>
+      </div>
+      <h4>{{ .name }}</h4>
+      <p>{{ .description }}</p>
     </div>
-  </section>
+    {{ end }}
+  </div>
+</section>
 
-  <section class="section-projects">
-    <div class="intro-left">
-      <h2 id="projects">Projects</h2>
-      <p>Some of the personal projects I have worked on. You can find more on <a target="_blank" rel="noopener noreferrer" href={{ .Site.Params.social.github }}>Github</a>.</p>
-      <ul>
-        <li><a href="https://github.com/sumittiware/NoteSnap" target="_blank" rel="noopener noreferrer">NoteSnap</a> : Complete online notes making solution)</li>
-      <p>Apart from these, I also keeps pushing my learnings on <a target="_blank" rel="noopener noreferrer" href={{ .Site.Params.social.github }}>github</a> and have some amazing repos.</p>
+<!-- ============ WRITING ============ -->
+{{ $posts := where (where .Site.RegularPages "Section" "post") "Draft" false }}
+{{ $featured := where $posts "Params.featured" true }}
+{{ $shown := cond (gt (len $featured) 0) $featured $posts }}
+{{ if $shown }}
+<section id="writing" class="section reveal">
+  <div class="section-head">
+    <span class="section-kicker">03 · Writing</span>
+    <h2>Notes from the trenches</h2>
+    <p class="section-desc">Deep dives on systems I've designed and shipped.</p>
+  </div>
+  <ul class="post-list">
+    {{ range first 4 $shown.ByDate.Reverse }}
+    <li>
+      <a href="{{ .RelPermalink }}">
+        <span class="post-title">{{ .Title }}</span>
+        <span class="post-date">{{ .Date.Format "Jan 2006" }}</span>
+      </a>
+    </li>
+    {{ end }}
+  </ul>
+  {{ if gt (len $posts) (len (first 4 $shown)) }}<p><a class="link" href="{{ "post/" | relURL }}">All posts →</a></p>{{ end }}
+</section>
+{{ end }}
+
+<!-- ============ ABOUT ============ -->
+<section class="section reveal">
+  <div class="section-head">
+    <span class="section-kicker">04 · Off the clock</span>
+    <h2>The human behind the pipelines</h2>
+  </div>
+  <div class="about-grid">
+    <div>
+      <p class="about-text">
+        I started out as a Flutter and Android dev — I still dream in widgets — before falling for the
+        backend, where the interesting problems are about scale, failure and cost. These days I care most about
+        systems that are boring in production and LLM features that actually earn their inference bill.
+      </p>
+      <div class="daily-drivers">
+        <span class="daily-label">Daily drivers</span>
+        <div class="chips">{{ range hugo.Data.skills }}<span class="chip">{{ . }}</span>{{ end }}</div>
+      </div>
     </div>
-  </section>
+  </div>
+  <ul class="facts">
+    <li class="fact">
+      <span class="fact-icon" aria-hidden="true">🔱</span>
+      <h4>Myths × Quarks</h4>
+      <p>Gods and particles. Same vibe.</p>
+    </li>
+    <li class="fact">
+      <span class="fact-icon" aria-hidden="true">🏏</span>
+      <h4>Self-declared bowler</h4>
+      <p>Batters haven't been told yet.</p>
+    </li>
+    <li class="fact">
+      <span class="fact-icon" aria-hidden="true">🏍️</span>
+      <h4>Night rider</h4>
+      <p>Empty roads, clear head.</p>
+    </li>
+    <li class="fact">
+      <span class="fact-icon" aria-hidden="true">🍥</span>
+      <h4>justanotaku</h4>
+      <p>Not a handle. A confession.</p>
+    </li>
+  </ul>
+</section>
 
-  <section class="section-contact">
-    <h2 id="projects">Contact</h2>
-    <p>
-      You can find me on
-      <a target="_blank" rel="noopener noreferrer" href={{ .Site.Params.social.twitter }}>X</a>,
-      <a target="_blank" rel="noopener noreferrer" href={{ .Site.Params.social.github }}>Github</a> and
-      <a target="_blank" rel="noopener noreferrer" href={{ .Site.Params.social.linkedin }}>Linkedin</a>
-      or email at 
-      <a target="_blank" rel="noopener noreferrer" href="mailto:tiwaresumit143@gmail.com">tiwaresumit143@gmail.com</a>.
-    </p>
-  </section>
-
-</div>
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="contact reveal">
+  <h2>Let's build something that scales.</h2>
+  <p>Open to interesting backend and AI-platform problems, or just a good chat about distributed systems.</p>
+  <a class="btn btn-primary btn-lg" href="mailto:{{ $p.email }}">{{ $p.email }}</a>
+  <div class="socials">
+    <a href="{{ $p.social.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="{{ $p.social.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="{{ $p.social.twitter }}" target="_blank" rel="noopener noreferrer">X</a>
+    <a href="{{ $p.social.leetcode }}" target="_blank" rel="noopener noreferrer">LeetCode</a>
+    <a href="{{ $p.social.gfg }}" target="_blank" rel="noopener noreferrer">GFG Articles</a>
+  </div>
+</section>
 {{ end }}
