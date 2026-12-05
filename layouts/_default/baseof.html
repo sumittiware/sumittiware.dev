@@ -41,6 +41,11 @@
         } catch (e) {}
       })();
     </script>
+    {{ if hugo.IsProduction }}
+    <!-- Vercel Web Analytics (enable it in the Vercel project's Analytics tab) -->
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    {{ end }}
     {{ block "head" . }}{{ end }}
   </head>
   <body>
