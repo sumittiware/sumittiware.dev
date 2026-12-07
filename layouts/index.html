@@ -8,6 +8,12 @@
     Hey, I'm Sumit.<br>
     I build backends that <span class="hl">don't flinch</span> at a million requests.
   </h1>
+  {{ with $p.topmateUrl }}
+  <a class="mentor-strip" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+    <span class="mentor-strip-text"><span aria-hidden="true">🎓</span> Tier-3 college → systems at scale. <b>Want the honest path into a product company?</b></span>
+    <span class="mentor-strip-cta">Book a 1:1 →</span>
+  </a>
+  {{ end }}
   <p class="hero-sub">
     Backend engineer with 3+ years owning distributed systems and LLM platforms end-to-end —
     from Kafka pipelines pushing ~99K notifications a second to AI systems that answer
@@ -191,6 +197,7 @@
   <p>Open to interesting backend and AI-platform problems, or just a good chat about distributed systems.</p>
   <a class="btn btn-primary btn-lg" href="mailto:{{ $p.email }}">{{ $p.email }}</a>
   <div class="socials">
+    {{ with $p.topmateUrl }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Topmate (1:1)</a>{{ end }}
     <a href="{{ $p.social.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
     <a href="{{ $p.social.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     <a href="{{ $p.social.twitter }}" target="_blank" rel="noopener noreferrer">X</a>
