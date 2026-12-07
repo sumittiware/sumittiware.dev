@@ -3,44 +3,31 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero">
-  <div class="hero-top">
-    <p class="terminal-line"><span class="prompt">$</span> whoami<span class="cursor" aria-hidden="true"></span></p>
-    <h1 class="hero-title">
-      Hey, I'm Sumit.<br>
-      I build backends that <span class="hl">don't flinch</span> at a million requests.
-    </h1>
-  </div>
-
+  <p class="terminal-line"><span class="prompt">$</span> whoami<span class="cursor" aria-hidden="true"></span></p>
+  <h1 class="hero-title">
+    Hey, I'm Sumit.<br>
+    I build backends that <span class="hl">don't flinch</span> at a million requests.
+  </h1>
   {{ with $p.topmateUrl }}
-  <aside class="mentor-card" aria-label="Book a 1:1 call">
-    <span class="mentor-eyebrow">🎓 1:1 with me</span>
-    <h2 class="mentor-title">Tier-3 college → systems handling billions of requests.</h2>
-    <p class="mentor-text">No referrals, no big-tech placement. Trying to break into a product company? I'll give you the honest path I took.</p>
-    <ul class="mentor-list">
-      <li><span>Career, résumé &amp; interview tips</span><span class="mentor-meta">30 min</span></li>
-      <li><span>Mock interview</span><span class="mentor-meta">60 min</span></li>
-      <li><span>Quick question</span><span class="mentor-meta">Priority DM</span></li>
-    </ul>
-    <a class="btn btn-primary mentor-btn" href="{{ . }}" target="_blank" rel="noopener noreferrer">Book a call on Topmate →</a>
-  </aside>
+  <a class="mentor-strip" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+    <span class="mentor-strip-text"><span aria-hidden="true">🎓</span> Tier-3 college → systems at scale. <b>Want the honest path into a product company?</b></span>
+    <span class="mentor-strip-cta">Book a 1:1 →</span>
+  </a>
   {{ end }}
-
-  <div class="hero-rest">
-    <p class="hero-sub">
-      Backend engineer with 3+ years owning distributed systems and LLM platforms end-to-end —
-      from Kafka pipelines pushing ~99K notifications a second to AI systems that answer
-      a million student doubts a day. I like Go, event-driven everything, and teaching LLMs to behave in production.
-    </p>
-    <div class="hero-status">
-      <span class="dot" aria-hidden="true"></span>
-      <span>Currently <b>Software Engineer 2 @ {{ $p.company }}</b> · {{ $p.location }}</span>
-    </div>
-    <div class="hero-cta">
-      <a class="btn" href="mailto:{{ $p.email }}">Say hello</a>
-      <a class="btn" href="{{ $p.social.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a class="btn" href="{{ $p.social.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      {{ with $p.resumeUrl }}<a class="btn btn-ghost" href="{{ . }}" target="_blank" rel="noopener noreferrer">Résumé ↗</a>{{ end }}
-    </div>
+  <p class="hero-sub">
+    Backend engineer with 3+ years owning distributed systems and LLM platforms end-to-end —
+    from Kafka pipelines pushing ~99K notifications a second to AI systems that answer
+    a million student doubts a day. I like Go, event-driven everything, and teaching LLMs to behave in production.
+  </p>
+  <div class="hero-status">
+    <span class="dot" aria-hidden="true"></span>
+    <span>Currently <b>Software Engineer 2 @ {{ $p.company }}</b> · {{ $p.location }}</span>
+  </div>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="mailto:{{ $p.email }}">Say hello →</a>
+    <a class="btn" href="{{ $p.social.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="btn" href="{{ $p.social.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    {{ with $p.resumeUrl }}<a class="btn btn-ghost" href="{{ . }}" target="_blank" rel="noopener noreferrer">Résumé ↗</a>{{ end }}
   </div>
 </section>
 
