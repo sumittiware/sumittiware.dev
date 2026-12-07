@@ -9,7 +9,7 @@
     I build backends that <span class="hl">don't flinch</span> at a million requests.
   </h1>
   {{ with $p.topmateUrl }}
-  <a class="mentor-strip" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+  <a class="mentor-strip mentor-strip--hero" href="{{ . }}" target="_blank" rel="noopener noreferrer">
     <span class="mentor-strip-text"><span aria-hidden="true">🎓</span> Tier-3 college → systems at scale. <b>Want the honest path into a product company?</b></span>
     <span class="mentor-strip-cta">Book a 1:1 →</span>
   </a>
@@ -38,6 +38,14 @@
   <div class="stat"><span class="stat-num">~$77K</span><span class="stat-label">yearly LLM cost saved</span></div>
   <div class="stat"><span class="stat-num">4.8×</span><span class="stat-label">Kafka throughput, same hardware</span></div>
 </section>
+
+{{ with $p.topmateUrl }}
+<!-- Phones only: the hero copy is hidden there, so the Topmate link sits after the stats -->
+<a class="mentor-strip mentor-strip--mobile" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+  <span class="mentor-strip-text"><span aria-hidden="true">🎓</span> Tier-3 college → systems at scale. <b>Want the honest path into a product company?</b></span>
+  <span class="mentor-strip-cta">Book a 1:1 →</span>
+</a>
+{{ end }}
 
 <!-- ============ EXPERIENCE ============ -->
 <section id="work" class="section reveal">
