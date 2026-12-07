@@ -30,6 +30,8 @@ side:
   - name: hn-shorts-pipeline
     emoji: "📺"
     description: Hacker News goes in, bite-sized short videos come out. Fully automated, for people who'd rather watch than scroll.
+    url: https://www.instagram.com/stackoverflowing.ai/
+    linkText: Watch it on Instagram · @stackoverflowing.ai
   - name: NoteSnap
     emoji: "📸"
     description: Snap a photo of messy handwritten notes, get back clean, searchable digital ones. My handwriting finally has a translator.

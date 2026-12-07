@@ -394,6 +394,8 @@ button { font: inherit; }
 .side-card { padding: 20px; border-radius: var(--radius); border: 1px dashed var(--border); background: var(--surface-2); }
 .side-card h4 { font-family: var(--font-mono); font-size: 1rem; font-weight: 500; letter-spacing: 0; margin: 10px 0 6px; }
 .side-card p { margin: 0; font-size: .9rem; color: var(--muted); line-height: 1.55; }
+.side-link { display: inline-block; margin-top: 12px; font-size: .875rem; font-weight: 500; color: var(--accent); }
+.side-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .side-top { display: flex; justify-content: space-between; align-items: center; }
 .side-emoji { font-size: 1.6rem; }
 .badge {

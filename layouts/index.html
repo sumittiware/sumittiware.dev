@@ -126,6 +126,7 @@
       </div>
       <h4>{{ .name }}</h4>
       <p>{{ .description }}</p>
+      {{ if .url }}<a class="side-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .linkText | default "See it live" }} ↗</a>{{ end }}
     </div>
     {{ end }}
   </div>
