@@ -21,6 +21,7 @@ build_search_index = true
   company = "Plotline"
   location = "Bengaluru, India"
   email = "hello.sumittiware@gmail.com"
+  topmateUrl = "https://topmate.io/sumit_tiware"
   image = "img/og.jpg"
   resumeUrl = "https://drive.google.com/file/d/1h2FNv-J5PdLWeoLNeeAboCj8cvlmr7IH/view?usp=drive_link"
 
