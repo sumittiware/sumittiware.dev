@@ -583,6 +583,7 @@ button { font: inherit; }
     width: 100%; margin: 16px 0 0; padding: 16px;
   }
   .mentor-strip--mobile .mentor-strip-cta { text-align: center; padding: 10px 14px; }
+  .mentor-strip--mobile b { display: block; margin-top: 4px; }
   .hero-sub { font-size: 1.05rem; }
   .facts { grid-template-columns: 1fr; }
   .fact { display: grid; grid-template-columns: 46px 1fr; column-gap: 14px; padding: 18px; }
